@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" class="intro fresh">
+  <head>
+    <meta charset="utf-8" />
+    <title>Orvane</title>
+    <meta name="description" content="Interactive 3D showroom for two fictional cars, built with three.js." />
+    <meta property="og:title" content="Orvane" />
+    <meta
+      property="og:description"
+      content="Interactive 3D showroom for two fictional cars, built with three.js."
+    />
+    <meta property="og:image" content="docs/preview.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315161a'/%3E%3Crect x='6' y='15' width='20' height='2.4' rx='1.2' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="look">
+    <canvas id="c" tabindex="-1" aria-label="3D model of the Orvane Nord"></canvas>
+    <div id="load" role="status">Preparing the studio...</div>
+    <header>
+      <div id="mk">
+        <a href="#nord">Orvane</a>
+        <div id="md" role="group" aria-label="Model">
+          <button id="m0" type="button" aria-pressed="true">Nord</button
+          ><button id="m1" type="button" aria-pressed="false">Coupé</button>
+        </div>
+      </div>
+      <nav aria-label="Main">
+        <a href="#exterior">Exterior</a><a href="#interior">Interior</a><a href="#configure">Configure</a
+        ><a href="#winter">Winter</a><button id="snd" type="button" aria-pressed="false">Sound</button>
+      </nav>
+    </header>
+    <div id="sl"></div>
+    <div id="sd"></div>
+    <main>
+      <section id="nord">
+        <div>
+          <h1>Nord</h1>
+          <p>The first Orvane. Quiet in the city, composed in the snow, and ready when you are.</p>
+          <button id="play" type="button">
+            <i
+              ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5l13 8.5-13 8.5z" /></svg></i
+            >Start the engine
+          </button>
+        </div>
+      </section>
+      <section id="exterior">
+        <div>
+          <h2>Drawn in a single line</h2>
+          <p>No creases, no ornament. One surface runs from lamp to lamp, and light does the rest.</p>
+          <div class="sw" id="pt" role="group" aria-label="Paint"></div>
+        </div>
+      </section>
+      <section id="light" class="r">
+        <div>
+          <h2>It wakes from the centre</h2>
+          <p>
+            A single thread of light opens across the face. Beneath each end, three small lamps wake to read
+            the road. The same line closes the car at the back.
+          </p>
+          <button id="lt" type="button" aria-pressed="true">Lights off</button>
+        </div>
+      </section>
+      <section id="wheels">
+        <div>
+          <h2>Twenty‑two inches, ten blades</h2>
+          <p>Forged to cool the brakes at low speed, and to close the airflow at high speed.</p>
+        </div>
+      </section>
+      <section id="doors" class="r">
+        <div>
+          <h2>Step inside</h2>
+          <p>Four doors open wide onto a low sill. You walk in rather than climb up.</p>
+          <button id="ds" type="button" aria-pressed="false">Open the doors</button>
+        </div>
+      </section>
+      <section id="interior">
+        <div>
+          <h2>A quieter room</h2>
+          <p>
+            Dials under a leather hood, a screen turned towards you, and switches you can find without
+            looking. Drag to look around.
+          </p>
+          <div class="sw" id="am" role="group" aria-label="Ambient light"></div>
+        </div>
+      </section>
+      <section id="configure">
+        <div>
+          <h2>Make it yours</h2>
+          <div class="opt">
+            <span>Paint</span>
+            <div class="sw" id="cp" role="group" aria-label="Paint"></div>
+          </div>
+          <div class="opt">
+            <span>Wheels</span>
+            <div class="tx" id="cw" role="group" aria-label="Wheels"></div>
+          </div>
+          <div class="opt">
+            <span>Leather</span>
+            <div class="sw" id="cl" role="group" aria-label="Leather"></div>
+          </div>
+          <div class="opt">
+            <span>Trim</span>
+            <div class="tx" id="ct" role="group" aria-label="Trim"></div>
+          </div>
+          <p id="sum" role="status"></p>
+        </div>
+      </section>
+      <section id="winter" class="r">
+        <div>
+          <h2>Winter is its first language</h2>
+          <p>
+            Heated from the glass to the seats, sure-footed from the first metre. Take it out while it is
+            still snowing.
+          </p>
+          <button id="wd" type="button">Drive in the snow</button>
+        </div>
+      </section>
+      <section id="figures" class="r">
+        <div>
+          <dl>
+            <div>
+              <dt>0 to 100 km/h</dt>
+              <dd>4.6 s</dd>
+            </div>
+            <div>
+              <dt>Power</dt>
+              <dd>520 hp</dd>
+            </div>
+            <div>
+              <dt>Range</dt>
+              <dd>710 km</dd>
+            </div>
+            <div>
+              <dt>Cargo</dt>
+              <dd>690 l</dd>
+            </div>
+          </dl>
+          <small
+            >Orvane and its cars are fictional, created for this demonstration. All figures are
+            illustrative.</small
+          >
+        </div>
+      </section>
+    </main>
+    <div id="dock" role="group" aria-label="Quick controls">
+      <button type="button" id="dx">Exterior</button><button type="button" id="di">Interior</button
+      ><button type="button" id="dc">Configure</button
+      ><button type="button" id="dd" class="op" aria-pressed="false">Doors</button
+      ><button type="button" id="dl" class="op" aria-pressed="true">Lights</button
+      ><button type="button" id="dplay">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5l13 8.5-13 8.5z" /></svg>Drive
+      </button>
+    </div>
+    <div id="hud">
+      <div id="ht">
+        <button id="sn2" type="button" aria-pressed="false">Sound</button
+        ><button id="stop" type="button">Back to the studio</button>
+      </div>
+      <div id="spd"><b>0</b><span>km/h</span></div>
+      <div id="hb">
+        <div role="group" aria-label="Camera" id="cams">
+          <button type="button" aria-pressed="true">Cinematic</button
+          ><button type="button" aria-pressed="false">Exterior</button
+          ><button type="button" aria-pressed="false">Interior</button>
+        </div>
+        <div>
+          <button id="sn" type="button" aria-pressed="false">Snow</button
+          ><button id="nt" type="button" aria-pressed="false">Night</button
+          ><button id="go" type="button">Hold to accelerate</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      /* if the 3D files never arrive, show the words */ setTimeout(() => {
+        if (!window.orvaneReady) {
+          document.documentElement.classList.remove('intro');
+          document.body.classList.remove('look');
+        }
+      }, 15000);
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
